@@ -6,3 +6,4 @@
 # Patches added in this section will be executed after doctypes are migrated
 indonesia_geo.patches.v16_0.create_root_region
 indonesia_geo.patches.v16_0.seed_provinces
+indonesia_geo.patches.v16_0.seed_province_kemendagri_codes
