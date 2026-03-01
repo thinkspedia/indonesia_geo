@@ -1,0 +1,194 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "field:region_name",
+ "creation": "2026-03-02 00:07:27.854736",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_c05n",
+  "lft",
+  "rgt",
+  "is_group",
+  "old_parent",
+  "parent_administrative_region",
+  "region_name",
+  "level_type",
+  "is_active",
+  "regin_code_section",
+  "region_code",
+  "lifecycle_section",
+  "effective_date",
+  "end_date",
+  "regulation_reference",
+  "replaced_by",
+  "geospatial_section",
+  "latitude",
+  "longitude",
+  "geometry_type",
+  "geojson"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_c05n",
+   "fieldtype": "Section Break",
+   "label": "Identity"
+  },
+  {
+   "fieldname": "lft",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Left",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "rgt",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Right",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_group",
+   "fieldtype": "Check",
+   "label": "Is Group"
+  },
+  {
+   "fieldname": "old_parent",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Old Parent",
+   "options": "Administrative Region"
+  },
+  {
+   "fieldname": "parent_administrative_region",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Parent Administrative Region",
+   "options": "Administrative Region"
+  },
+  {
+   "fieldname": "region_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Region Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "level_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Level Type",
+   "options": "Country\nProvince\nRegency\nCity\nDistrict\nVillage\nSpecial Region\nElectoral Region\nCustom",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active"
+  },
+  {
+   "fieldname": "lifecycle_section",
+   "fieldtype": "Section Break",
+   "label": "Lifecycle"
+  },
+  {
+   "fieldname": "effective_date",
+   "fieldtype": "Date",
+   "label": "Effective Date"
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date"
+  },
+  {
+   "fieldname": "regulation_reference",
+   "fieldtype": "Data",
+   "label": "Regulation Reference"
+  },
+  {
+   "fieldname": "replaced_by",
+   "fieldtype": "Link",
+   "label": "Replaced By",
+   "options": "Administrative Region"
+  },
+  {
+   "fieldname": "geospatial_section",
+   "fieldtype": "Section Break",
+   "label": "Geospatial"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude"
+  },
+  {
+   "fieldname": "geometry_type",
+   "fieldtype": "Select",
+   "label": "Geometry Type",
+   "options": "Point\nPolygon\nMultiPolygon"
+  },
+  {
+   "fieldname": "geojson",
+   "fieldtype": "Long Text",
+   "label": "GeoJSON"
+  },
+  {
+   "fieldname": "regin_code_section",
+   "fieldtype": "Section Break",
+   "label": "Regin Code"
+  },
+  {
+   "fieldname": "region_code",
+   "fieldtype": "Table",
+   "label": "Region Code",
+   "options": "Region Code Mapping"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_tree": 1,
+ "links": [],
+ "modified": "2026-03-02 00:28:33.816914",
+ "modified_by": "Administrator",
+ "module": "Indonesia Geo",
+ "name": "Administrative Region",
+ "naming_rule": "By fieldname",
+ "nsm_parent_field": "parent_administrative_region",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "region_name",
+ "track_changes": 1
+}
