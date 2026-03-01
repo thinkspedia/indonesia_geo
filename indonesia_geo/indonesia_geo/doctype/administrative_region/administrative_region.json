@@ -17,7 +17,7 @@
   "level_type",
   "is_active",
   "regin_code_section",
-  "region_code",
+  "region_codes",
   "lifecycle_section",
   "effective_date",
   "end_date",
@@ -151,7 +151,7 @@
    "label": "Regin Code"
   },
   {
-   "fieldname": "region_code",
+   "fieldname": "region_codes",
    "fieldtype": "Table",
    "label": "Region Code",
    "options": "Region Code Mapping"
@@ -161,7 +161,7 @@
  "index_web_pages_for_search": 1,
  "is_tree": 1,
  "links": [],
- "modified": "2026-03-02 00:28:33.816914",
+ "modified": "2026-03-02 00:38:26.817238",
  "modified_by": "Administrator",
  "module": "Indonesia Geo",
  "name": "Administrative Region",
