@@ -4,6 +4,7 @@
 
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
-indonesia_geo.patches.v16_0.create_root_region
-indonesia_geo.patches.v16_0.seed_provinces
-indonesia_geo.patches.v16_0.seed_province_kemendagri_codes
+indonesia_geo.patches.v16_0.reset_and_create_indexes
+indonesia_geo.patches.v16_0.seed_administrative_data_source
+indonesia_geo.patches.v16_1.create_root_region
+indonesia_geo.patches.v16_4.seed_reference_regions

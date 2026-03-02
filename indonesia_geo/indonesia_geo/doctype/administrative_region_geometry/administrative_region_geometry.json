@@ -1,0 +1,124 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "{kemendagri_code}-{version_label}",
+ "creation": "2026-03-02 06:55:17.547434",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "administrative_region",
+  "kemendagri_code",
+  "geometry_type",
+  "geojson",
+  "area_sqkm",
+  "data_source",
+  "effective_date",
+  "is_active",
+  "versioning_section",
+  "version_label",
+  "effective_from",
+  "effective_to"
+ ],
+ "fields": [
+  {
+   "fieldname": "administrative_region",
+   "fieldtype": "Link",
+   "label": "Administrative Region",
+   "options": "Administrative Region"
+  },
+  {
+   "fieldname": "kemendagri_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Kemendagri Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "geometry_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Geometry Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "geojson",
+   "fieldtype": "Long Text",
+   "label": "Geojson"
+  },
+  {
+   "fieldname": "area_sqkm",
+   "fieldtype": "Float",
+   "label": "Area Sqkm"
+  },
+  {
+   "fieldname": "data_source",
+   "fieldtype": "Link",
+   "label": "Data Source",
+   "options": "Administrative Data Source"
+  },
+  {
+   "fieldname": "effective_date",
+   "fieldtype": "Date",
+   "label": "Effective Date"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active"
+  },
+  {
+   "fieldname": "versioning_section",
+   "fieldtype": "Section Break",
+   "label": "Versioning"
+  },
+  {
+   "default": "2024",
+   "fieldname": "version_label",
+   "fieldtype": "Data",
+   "label": "Version Label",
+   "reqd": 1
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "label": "Effective From"
+  },
+  {
+   "fieldname": "effective_to",
+   "fieldtype": "Date",
+   "label": "Effective To"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-03-02 07:02:09.412966",
+ "modified_by": "Administrator",
+ "module": "Indonesia Geo",
+ "name": "Administrative Region Geometry",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

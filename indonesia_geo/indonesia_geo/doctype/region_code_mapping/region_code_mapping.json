@@ -1,40 +1,50 @@
 {
  "actions": [],
+ "allow_import": 1,
  "allow_rename": 1,
- "creation": "2026-03-02 00:23:58.788824",
+ "autoname": "hash",
+ "creation": "2026-03-02 08:38:44.790716",
  "doctype": "DocType",
- "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "region",
   "institution",
   "code_type",
   "code_value",
   "effective_date",
-  "end_date",
-  "data_source",
-  "notes"
+  "is_active"
  ],
  "fields": [
+  {
+   "fieldname": "region",
+   "fieldtype": "Link",
+   "label": "Region",
+   "options": "Administrative Region",
+   "reqd": 1,
+   "search_index": 1
+  },
   {
    "fieldname": "institution",
    "fieldtype": "Data",
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Institution",
-   "reqd": 1,
-   "search_index": 1
+   "reqd": 1
   },
   {
    "fieldname": "code_type",
    "fieldtype": "Select",
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Code Type",
-   "options": "Kemendagri Code\nBPS Code\nKPU Code\nPostal Code\nElectoral Code\nInternal Code\nOther",
+   "options": "Kemendagri\nBPS\nKPU\nCustom",
    "reqd": 1
   },
   {
    "fieldname": "code_value",
    "fieldtype": "Data",
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Code Value",
    "reqd": 1,
    "search_index": 1
@@ -45,35 +55,42 @@
    "label": "Effective Date"
   },
   {
-   "fieldname": "end_date",
-   "fieldtype": "Date",
-   "label": "End Date"
-  },
-  {
-   "fieldname": "data_source",
-   "fieldtype": "Link",
-   "label": "Data Source",
-   "options": "Administrative Data Source"
-  },
-  {
-   "fieldname": "notes",
-   "fieldtype": "Small Text",
-   "label": "Notes"
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
- "istable": 1,
  "links": [],
- "modified": "2026-03-02 00:26:02.951506",
+ "modified": "2026-03-02 08:41:32.950022",
  "modified_by": "Administrator",
  "module": "Indonesia Geo",
  "name": "Region Code Mapping",
+ "naming_rule": "Random",
  "owner": "Administrator",
- "permissions": [],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "code_value",
+ "track_changes": 1
 }

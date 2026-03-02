@@ -7,65 +7,131 @@ from frappe.utils.nestedset import NestedSet
 
 class AdministrativeRegion(NestedSet):
 	
+    # =========================================
+    # Main Validation Entry
+    # =========================================
+
     def validate(self):
-        self.set_group_flag()
-        self.validate_region_codes()
-        self.validate_group_logic()
-        
-    # ----------------------------------------
-    # AUTO GROUP LOGIC
-    # ----------------------------------------
-    def set_group_flag(self):
-        leaf_levels = ["Village"]
+        self.normalize_code()
+        self.validate_level_depth()
+        self.validate_parent_presence()
+        self.validate_parent_depth()
+        self.validate_prefix_consistency()
 
-        if self.level_type in leaf_levels:
-            self.is_group = 0
-        else:
-            self.is_group = 1
+    # =========================================
+    # Utilities
+    # =========================================
 
-    # ----------------------------------------
-    # REGION CODE VALIDATION (Overlap Check)
-    # ----------------------------------------
-    def validate_region_codes(self):
-        seen = {}
+    def normalize_code(self):
+        if self.region_code:
+            self.region_code = str(self.region_code).strip()
 
-        for row in self.region_codes:
-            key = (row.institution, row.code_type)
+    def get_segment_depth(self):
+        if self.region_code == "ID":
+            return 0
+        return len(self.region_code.split("."))
 
-            if key not in seen:
-                seen[key] = []
+    # =========================================
+    # Level Validation
+    # =========================================
 
-            seen[key].append(row)
+    def validate_level_depth(self):
+        """
+        hierarchy_level harus konsisten dengan segment depth.
+        Country (ID) = level 1
+        Province (11) = level 2
+        Regency (11.06) = level 3
+        District (11.06.19) = level 4
+        Village (11.06.19.2002) = level 5
+        """
 
-        for key, rows in seen.items():
-            for i in range(len(rows)):
-                for j in range(i + 1, len(rows)):
-                    r1 = rows[i]
-                    r2 = rows[j]
+        if self.region_code == "ID":
+            if self.hierarchy_level != 1:
+                frappe.throw("Country must have hierarchy_level = 1")
+            return
 
-                    if self.date_overlap(r1, r2):
-                        frappe.throw(
-                            _("Overlapping active codes detected for Institution: {0}, Code Type: {1}")
-                            .format(key[0], key[1])
-                        )
+        expected_level = self.get_segment_depth() + 1
 
-    def date_overlap(self, r1, r2):
-        start1 = r1.effective_date
-        end1 = r1.end_date or frappe.utils.nowdate()
+        if self.hierarchy_level != expected_level:
+            frappe.throw(
+                f"Hierarchy level mismatch for code {self.region_code}. "
+                f"Expected {expected_level}"
+            )
 
-        start2 = r2.effective_date
-        end2 = r2.end_date or frappe.utils.nowdate()
+    # =========================================
+    # Parent Validation
+    # =========================================
 
-        if not start1 or not start2:
-            return False
+    def validate_parent_presence(self):
+        """
+        Semua selain Country wajib punya parent.
+        """
 
-        return start1 <= end2 and start2 <= end1
-    
-    def validate_group_logic(self):
-        leaf_levels = ["Village"]
+        if self.region_code == "ID":
+            if self.parent_administrative_region:
+                frappe.throw("Country must not have a parent.")
+            return
 
-        if self.level_type in leaf_levels and self.is_group:
-            frappe.throw("Village level cannot be marked as Group.")
+        if not self.parent_administrative_region:
+            frappe.throw("Parent Administrative Region is required.")
 
-        if self.level_type not in leaf_levels and not self.is_group:
-            frappe.throw("Non-leaf levels must be marked as Group.")
+    def validate_parent_depth(self):
+        """
+        Parent harus level di atasnya.
+        """
+
+        if self.region_code == "ID":
+            return
+
+        parent = frappe.get_doc(
+            "Administrative Region",
+            self.parent_administrative_region
+        )
+
+        if parent.hierarchy_level != self.hierarchy_level - 1:
+            frappe.throw(
+                f"Invalid hierarchy: parent level must be "
+                f"{self.hierarchy_level - 1}"
+            )
+
+    def validate_prefix_consistency(self):
+        """
+        Parent code harus sesuai prefix region_code.
+        """
+
+        if self.region_code == "ID":
+            return
+
+        if self.hierarchy_level == 2:
+            # Province → parent harus ID
+            if self.parent_administrative_region != "ID":
+                frappe.throw("Province parent must be 'ID'")
+            return
+
+        expected_parent = ".".join(self.region_code.split(".")[:-1])
+
+        if self.parent_administrative_region != expected_parent:
+            frappe.throw(
+                f"Parent code mismatch. Expected {expected_parent}"
+            )
+
+    # =========================================
+    # Optional: Prefix Naming Validation (Level 2 Only)
+    # =========================================
+
+    def validate_prefix_naming(self):
+        """
+        Prefix Kota/Kabupaten hanya divalidasi untuk level 3 (Regency/City).
+        Tidak berlaku untuk District/Village.
+        """
+
+        if self.hierarchy_level != 3:
+            return
+
+        if self.level_type == "City":
+            if not self.region_name.startswith("Kota "):
+                frappe.throw("City must start with 'Kota '")
+
+        if self.level_type == "Regency":
+            if not self.region_name.startswith("Kabupaten "):
+                frappe.throw("Regency must start with 'Kabupaten '")

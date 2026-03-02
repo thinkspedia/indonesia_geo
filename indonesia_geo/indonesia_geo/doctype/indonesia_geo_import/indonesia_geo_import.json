@@ -1,0 +1,125 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-03-02 13:08:35.622380",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "dataset",
+  "status",
+  "progress",
+  "total_rows",
+  "processed_rows",
+  "started_at",
+  "finished_at",
+  "speed_per_sec",
+  "eta_seconds",
+  "last_processed_code",
+  "last_error",
+  "import_locked",
+  "section_break_oljn",
+  "log"
+ ],
+ "fields": [
+  {
+   "fieldname": "dataset",
+   "fieldtype": "Select",
+   "label": "Dataset",
+   "options": "Province\nRegency\nDistrict\nVillage"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status"
+  },
+  {
+   "fieldname": "progress",
+   "fieldtype": "Percent",
+   "label": "Progress"
+  },
+  {
+   "fieldname": "total_rows",
+   "fieldtype": "Int",
+   "label": "Total Rows"
+  },
+  {
+   "fieldname": "processed_rows",
+   "fieldtype": "Int",
+   "label": "Processed Rows"
+  },
+  {
+   "fieldname": "started_at",
+   "fieldtype": "Datetime",
+   "label": "Started At"
+  },
+  {
+   "fieldname": "finished_at",
+   "fieldtype": "Datetime",
+   "label": "Finished At"
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "Last Error"
+  },
+  {
+   "fieldname": "log",
+   "fieldtype": "Long Text",
+   "label": "Log"
+  },
+  {
+   "fieldname": "speed_per_sec",
+   "fieldtype": "Float",
+   "label": "Speed Per Sec"
+  },
+  {
+   "fieldname": "eta_seconds",
+   "fieldtype": "Int",
+   "label": "ETA Seconds"
+  },
+  {
+   "fieldname": "last_processed_code",
+   "fieldtype": "Data",
+   "label": "Last Processed Code"
+  },
+  {
+   "fieldname": "section_break_oljn",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "import_locked",
+   "fieldtype": "Check",
+   "label": "Import Locked"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-03-02 13:26:04.508365",
+ "modified_by": "Administrator",
+ "module": "Indonesia Geo",
+ "name": "Indonesia Geo Import",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -2,7 +2,7 @@
  "actions": [],
  "allow_import": 1,
  "allow_rename": 1,
- "autoname": "field:region_name",
+ "autoname": "field:region_code",
  "creation": "2026-03-02 00:07:27.854736",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -13,11 +13,11 @@
   "is_group",
   "old_parent",
   "parent_administrative_region",
+  "region_code",
   "region_name",
   "level_type",
+  "hierarchy_level",
   "is_active",
-  "regin_code_section",
-  "region_codes",
   "lifecycle_section",
   "effective_date",
   "end_date",
@@ -25,9 +25,7 @@
   "replaced_by",
   "geospatial_section",
   "latitude",
-  "longitude",
-  "geometry_type",
-  "geojson"
+  "longitude"
  ],
  "fields": [
   {
@@ -68,21 +66,24 @@
    "fieldname": "parent_administrative_region",
    "fieldtype": "Link",
    "ignore_user_permissions": 1,
+   "in_list_view": 1,
    "label": "Parent Administrative Region",
-   "options": "Administrative Region"
+   "options": "Administrative Region",
+   "search_index": 1
   },
   {
    "fieldname": "region_name",
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Region Name",
-   "reqd": 1,
-   "unique": 1
+   "reqd": 1
   },
   {
+   "allow_in_quick_entry": 1,
    "fieldname": "level_type",
    "fieldtype": "Select",
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Level Type",
    "options": "Country\nProvince\nRegency\nCity\nDistrict\nVillage\nSpecial Region\nElectoral Region\nCustom",
    "reqd": 1
@@ -127,41 +128,41 @@
   {
    "fieldname": "latitude",
    "fieldtype": "Float",
-   "label": "Latitude"
+   "in_list_view": 1,
+   "label": "Latitude",
+   "search_index": 1
   },
   {
    "fieldname": "longitude",
    "fieldtype": "Float",
-   "label": "Longitude"
+   "in_list_view": 1,
+   "label": "Longitude",
+   "search_index": 1
   },
   {
-   "fieldname": "geometry_type",
-   "fieldtype": "Select",
-   "label": "Geometry Type",
-   "options": "Point\nPolygon\nMultiPolygon"
+   "fieldname": "hierarchy_level",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Hierarchy Level",
+   "read_only": 1,
+   "search_index": 1
   },
   {
-   "fieldname": "geojson",
-   "fieldtype": "Long Text",
-   "label": "GeoJSON"
-  },
-  {
-   "fieldname": "regin_code_section",
-   "fieldtype": "Section Break",
-   "label": "Regin Code"
-  },
-  {
-   "fieldname": "region_codes",
-   "fieldtype": "Table",
+   "fieldname": "region_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Region Code",
-   "options": "Region Code Mapping"
+   "reqd": 1,
+   "unique": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_tree": 1,
  "links": [],
- "modified": "2026-03-02 00:38:26.817238",
+ "modified": "2026-03-02 09:22:49.890027",
  "modified_by": "Administrator",
  "module": "Indonesia Geo",
  "name": "Administrative Region",
